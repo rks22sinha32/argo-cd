@@ -12,11 +12,13 @@ NAMESPACE="argocd"
 # ---------------------------
 # Create Kind Cluster Config
 # ---------------------------
+PRIVATE_IP=$(hostname -I | awk '{print $1}')
+
 cat > $KIND_CONFIG <<EOF
 kind: Cluster
 apiVersion: kind.x-k8s.io/v1alpha4
 networking:
-  apiServerAddress: "172.31.19.178"  # Change this to your EC2 private IP (run "hostname -I" to check or from your EC2 dashboard)
+  apiServerAddress: "$PRIVATE_IP"
   apiServerPort: 33893
 nodes:
   - role: control-plane
